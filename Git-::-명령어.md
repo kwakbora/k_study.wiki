@@ -17,7 +17,7 @@
 
 4. **성장, 표시, 당신의 최근 변경 이력**
    - `branch` 브런치를 생성하거나 목록을 만든다. (List, create, or delete branches)
-   - `checkout` ??Switch branches or restore working tree files
+   - `checkout` Switch branches or restore working tree files
    - `commit` 저장소(Repository)에 변경사항을 기록한다.(Record changes to the repository)
    - `diff` 두 개 이상의 변경사항 (Commit과 작업트리의 Commit등)을 표시 변경? (Show changes between commits, commit and working tree, etc)
    - `merge` 두 개 이상의 개발 과정을 병합 (Join two or more development histories together)
