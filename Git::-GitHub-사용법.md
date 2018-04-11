@@ -74,3 +74,6 @@ Github는 위와 같은 기능을 제공하여 팀원들과 보다 효율적으�
 **Fork :** 때로는 프로젝트를 직접 변경하는 데 필요한 권한을 보유하지 못할 때가 있다. 잘 알지 못하는 사람이 작성한 오픈소스 프로젝트이거나, 회사에서 작업을 같이 많이 하지 않는 다른 그룹이 작성한 프로젝트일 수도 있다. 그러한 프로젝트를 변경하고 싶다면 먼저 GitHub의 사용자 계정에 프로젝트 복사본을 만들어야한다. 그 과정을 repository를 fork한다고 한다. 그런다음 복제(clone)하고, 변경하고, pull request를 이용해 원본 프로젝트에 변경 내용을 반영할 수 있다.
 
 `ex) “홈페이지 마케팅 원고를 당신이 어떻게 재작성 했는지 보고 싶습니다. repository를 fork하고 수정안과 함께 pull request를 제출해주세요.”`
+
+GitHub 개인 블로그로 만들기
+[https://www.holaxprogramming.com/2017/04/16/github-page-and-hexo/](https://www.holaxprogramming.com/2017/04/16/github-page-and-hexo/)
