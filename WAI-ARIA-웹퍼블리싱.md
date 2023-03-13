@@ -16,6 +16,32 @@ Abstract Roles / Widget Roles / Document Structure Roles / Landmark Roles로 분
 "tablist"를 사용한 탭메뉴 예시
 탭목록(tablist)과 본문(tabpanel)이 따로 나뉘어져 있는 마크업구조는 스크린리더 등 보조기기를 사용하는 사용자에게는 정보 접근이 어려울 수 있다. 이 때 Tab 관련 Widget Role을 사용하면 보조기기를 사용하는 사용자에게 보다 정확한 정보를 제공할 수 있다.
 
+```html
+<div class="tab_wrap">
+    <!-- 탭메뉴 --> <!-- role="tablist"을 사용하여 탭메뉴 역할 부여 -->
+    <ul class="list_tab" role="tablist">
+        <!-- 
+            1. role="tab"을 사용하여 탭메뉴의 탭요소 역할 부여
+            2. aria 사용하여 해당 탭의 본문과 연결
+            3. aria-seleceted="{boolen}" 탭이 선택유무 명시
+            4. 초점을 받지 못하는 li요소에 tabindex="0" 받게함
+        -->
+        <li tabindex="0" role="tab" aria-selected="ture" aria-controls="section1">탭메뉴1</li>
+        <li tabindex="0" role="tab" aria-selected="false" aria-controls="section2">탭메뉴2</li>
+        <li id="tab3" tabindex="0" role="tab" aria-selected="false" aria-controls="section3">탭메뉴3</li>
+    </ul>
+    <!-- 탭메뉴 본문 -->
+    <div class="tab_content">
+        <!--
+            1. role="tabpanel"을 사용하여 탭메뉴의 본문 역할 부여
+            2. aria 사용하여 탭메뉴와 본문 연결"
+        -->
+        <section id="section1" role="tabpanel" aria-labelledby="tab1">탭메뉴1의 본문</section>
+        <section id="section2" role="tabpanel" aria-labelledby="tab2">탭메뉴2의 본문</section>
+        <section id="section3" role="tabpanel" aria-labelledby="tab3">탭메뉴3의 본문</section>
+    </div>
+</div>
+```
 
 
 
