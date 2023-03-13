@@ -43,6 +43,72 @@ Abstract Roles / Widget Roles / Document Structure Roles / Landmark Roles로 분
 </div>
 ```
 
+***
+role="tablist" : role="tab"과 함께 사용되는 복합형 Role속성이며 요소에 탭목록 역할을 부여한다.
+role="tab" : role="tablist"의 자식속성으로 사용되며 탭 역할을 부여한다.
+role="tabpanel" : 탭의 본문 역할을 부여한다.
+aria-controls="" : 현재 요소가 제어하는 대상을 명시하는 속성으로 탭메뉴와 본문을 연결시켜준다. 상태 값은 tabpanel의 id명 입력
+aria-selected="" : 탭메뉴 선택 유무를 알려준다. 상태 값은 선택되었을 때 true / 선택되지 않았을 때 false 입력
+tabindex="" : 키보드로 포커스를 받을 수 없는 요소일 때 포커스를 받을 수 있게 해준다. 상태 값은 포커스를 받지 않을 때 -1 / 포커스 받을 때 0 / 우선으로 포커스 받을 때 1
+aria-labelledby="" : 레이블 제공을 위한 aria-속성. 상태 값은 연결시킬 레이블 id를 입력한다.
 
+예)
+"tooltip"을 사용한 툴팁 예시
+```html
+<!-- 생년월일 요소에 대한 참고문구 요소를 작성하고  요소에 input aria-describedby로 연결시켜준다. -->
+<label for="input_birthday">생년월일</label>
+<input type="password" id="input_birthday" name="input_birthday" aria-describedby="birth_tip">
+<p id="birth_tip" role="tooltip">주민등록번호 앞자리를 입력해주세요</p>
+```
 
+***
+role="tooltip" : 초점을 받으면 노출되는 컨텐츠 혹은 참고용 컨텐츠의 역할을 부여한다.
+aria-describedby="" : 현재 요소에 설명을 제공하는 속성. 속성 값은 참조(연결)시킬 요소의 ID값을 작성
 
+## Property (속성) & State (상태)
+* Property (속성) : 해당 컴포넌트의 특징이나 상황을 정의하며 속성명으로 "aria-*"라는 접두사를 사용
+* State (상태) :해당 컴포넌트의 상태 정보를 정의
+* Property (속성) & State (상태)는 Widget states / Live Regions / Drag and Drop / Relationships 로 분류됨
+
+예)
+"combobox"를 사용한 자동완성 폼 예시
+```html
+<div class="combobox_wrap">
+    <!-- 
+        1. role="combobox"을 사용하여 펼쳐지는 메뉴를 가지고 있다는 것을 알려준다.
+        2. aria 사용하여 하위메뉴 펼쳐짐 여부를 알려준다.
+        3. aria-owns="{ID}" 하위메뉴와의 부모관계를 설정한다.
+        4. aria-haspopup="listbox" 갖고있는 하위메뉴의 성격을 알려준다. 
+    ---->
+    <div id="combobox" class="combobox" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-owns="comboListbox">
+        <label id="comboboxLabel" for="comboboxInput">성별 입력 (여성 or 남성)</label>
+        <!-- 
+            1. aria 사용하여 해당요소의 참고컨텐츠를 연결한다.
+            2. aria-autocomplete="list" 자동완성 기능이 있음을 알려준다.
+         -->
+        <input id="comboboxInput" name="comboboxInput" type="text" aria-autocomplete="list" aria-labelledby="comboboxLabel">
+    </div>
+    <!-- 하위메뉴 -->
+    <ul id="comboListbox" aria-labelledby="comboboxLabel"></ul>
+</div>
+```
+
+***
+role="combobox" : 아래에 매뉴가 펼쳐지는 UI의 역할을 부여한다.
+aria-expanded="" : 펼쳐지거나 닫힐 수 있는 컨텐츠의 상태를 표시하는 aria-속성. 상태 값은 펼침 true / 닫힘 false
+aria-labelledby="" : 레이블 제공을 위한 aria-속성. 상태 값은 연결시킬 레이블 id를 입력한다.
+aria-autocomplete="" : 사용자 입력에 대한 자동완성 지원 여부를 설정하는 aria-속성. 상태 값은 inline / list / both / none(default)
+aria-owns="" : 부모/자식 관계 형성하는 aria-속성. 상태 값은 자식으로 설정할 요소의 id값 (aria-controls와 관련)
+aria-haspopup="" : 팝업요소가 하위에 존재하고 있다는걸 인식 시켜주는 aria-속성. 상태 값은 false(default) / true / menu / listbox / tree / gird / dialog
+
+예)
+"aria-live"를 사용한 알럿창 예시
+```html
+<div role="alert" aria-live="assertive">
+    <p data-ke-size="size16">접속 할 수 없습니다!</p>
+</div>
+```
+
+***
+role="alert" : 경고,알림 등의 컨텐츠 역할 부여
+aria-live : 페이지의 어떤 위치에 있든 업데이트된 정보를 사용자에게 알려주는 aria-속성. 상태 값은 assertive / off(default) / polite
