@@ -65,50 +65,61 @@ Abstract Roles / Widget Roles / Document Structure Roles / Landmark Roles로 분
 1. role="tooltip" : 초점을 받으면 노출되는 컨텐츠 혹은 참고용 컨텐츠의 역할을 부여한다.
 2. aria-describedby="" : 현재 요소에 설명을 제공하는 속성. 속성 값은 참조(연결)시킬 요소의 ID값을 작성
 
-## Property (속성) & State (상태)
-* Property (속성) : 해당 컴포넌트의 특징이나 상황을 정의하며 속성명으로 "aria-*"라는 접두사를 사용
-* State (상태) :해당 컴포넌트의 상태 정보를 정의
-* Property (속성) & State (상태)는 Widget states / Live Regions / Drag and Drop / Relationships 로 분류됨
-
-예)
-"combobox"를 사용한 자동완성 폼 예시
+## ARIA 속성들
+### 2-1. role="checkbox" aria-checked="true"
 ```html
-<div class="combobox_wrap">
-    <!-- 
-        1. role="combobox"을 사용하여 펼쳐지는 메뉴를 가지고 있다는 것을 알려준다.
-        2. aria 사용하여 하위메뉴 펼쳐짐 여부를 알려준다.
-        3. aria-owns="{ID}" 하위메뉴와의 부모관계를 설정한다.
-        4. aria-haspopup="listbox" 갖고있는 하위메뉴의 성격을 알려준다. 
-    ---->
-    <div id="combobox" class="combobox" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-owns="comboListbox">
-        <label id="comboboxLabel" for="comboboxInput">성별 입력 (여성 or 남성)</label>
-        <!-- 
-            1. aria 사용하여 해당요소의 참고컨텐츠를 연결한다.
-            2. aria-autocomplete="list" 자동완성 기능이 있음을 알려준다.
-         -->
-        <input id="comboboxInput" name="comboboxInput" type="text" aria-autocomplete="list" aria-labelledby="comboboxLabel">
-    </div>
-    <!-- 하위메뉴 -->
-    <ul id="comboListbox" aria-labelledby="comboboxLabel"></ul>
-</div>
+<span role="checkbox" aria-checked="false" tabindex="0" aria-labelledby="chk1-label"></span> 
+<label id="chk1-label">Remember my preferences</label>
+
+<!-- native 요소로 사용할 수 있는 경우 -->
+<input type="checkbox" id="chk1-label">
+<label for="chk1-label">Remember my preferences</label>
 ```
 
-***
-1. role="combobox" : 아래에 매뉴가 펼쳐지는 UI의 역할을 부여한다.
-2. aria-expanded="" : 펼쳐지거나 닫힐 수 있는 컨텐츠의 상태를 표시하는 aria-속성. 상태 값은 펼침 true / 닫힘 false
-3. aria-labelledby="" : 레이블 제공을 위한 aria-속성. 상태 값은 연결시킬 레이블 id를 입력한다.
-4. aria-autocomplete="" : 사용자 입력에 대한 자동완성 지원 여부를 설정하는 aria-속성. 상태 값은 inline / list / both / none(default)
-5. aria-owns="" : 부모/자식 관계 형성하는 aria-속성. 상태 값은 자식으로 설정할 요소의 id값 (aria-controls와 관련)
-6. aria-haspopup="" : 팝업요소가 하위에 존재하고 있다는걸 인식 시켜주는 aria-속성. 상태 값은 false(default) / true / menu / listbox / tree / gird / dialog
+특정 요소에 체크박스 역할을 부여합니다.
+aria-checked 를 사용해서 체크됨, 체크안됨 여부를 판단할 수 있습니다.
+focus 되지 않는 요소일 경우 tabindex 를 사용하기도 합니다.
+가능하면 HTML native checkbox 를 사용하는게 권장되지만 사용할 수 없는 경우에 ARIA 속성을 사용합니다.
 
-예)
-"aria-live"를 사용한 알럿창 예시
+### 2-2. aria-label, aria-labelledby, aria-describedby
+특정 요소를 설명하는 데 사용되는 ARIA 속성들입니다.
+비슷해보이지만 조금씩 차이가 있습니다.
 ```html
-<div role="alert" aria-live="assertive">
-    <p data-ke-size="size16">접속 할 수 없습니다!</p>
-</div>
+<button aria-label="menu" class="button"></button>
 ```
+aria-label 은 우리가 흔히 알고 있는 Label 목적을 위한 속성입니다.
+특정 요소에 대한 설명을 그대로 적습니다.
+텍스트 대신 그래픽을 사용하는 경우처럼 추가 설명이 필요한 경우 사용할 수 있습니다.
+```html
+<span id="rg-label">음료수 옵션</span>
+<div role="radiogroup" aria-labelledby="rg-label"></div>
+```
+aria-labelledby 은 aria-label 과 비슷하지만 조금 다릅니다.
+aria-label 은 어떤 요소에 대한 설명을 직접 적는 반면, aria-labelledby 은 다른 요소의 ID 값을 매칭시킵니다.
+aria-labelledby 은 Label 자체를 재정의하기 때문에 다른 모든 Label 속성들, aria-label 또는 HTML native label 과 함께 쓰여도 항상 aria-labelledby 을 우선합니다.
 
-***
-1. role="alert" : 경고,알림 등의 컨텐츠 역할 부여
-2. aria-live : 페이지의 어떤 위치에 있든 업데이트된 정보를 사용자에게 알려주는 aria-속성. 상태 값은 assertive / off(default) / polite
+### 2-3. aria-live
+JavaScript 를 사용하면 페이지를 새로 로드하지 않고 일부만 동적으로 변경하는게 가능합니다.
+동적인 변경은 페이지를 볼 수 있는 사용자들은 알 수 있지만, 시각 장애인들은 알아채기 어렵습니다.
+그래서 이런 동적인 (실시간) 변경들을 알려줄 수 있는 aria-live 라는 속성이 제공됩니다.
+```html
+<input type="text" name="email">
+<div role="alert" aria-live="assertive">이메일 형식이 올바르지 않습니다.</div>
+```
+회원가입 또는 로그인 페이지에서 사용하는 Email Input 은 실시간으로 Email 형식 검사를 하여 올바른 형식이 아니면 빨간색 에러 메시지를 사용자에게 노출합니다.
+
+페이지를 볼 수 있는 사용자는 그 정보를 실시간으로 확인할 수 있지만 시각장애인은 에러 메시지가 노출되었다는 사실을 모를 수 있습니다.
+
+이럴 때 role="alert" 로 경고 역할을 갖고 있는 요소를 만들고 실시간 변화를 감지해서 알려주는 aria-live 속성을 추가할 수 있습니다.
+
+aria-live 의 값으로는 다음 값들이 올 수 있습니다.
+
+* off (default)
+* polite : 현재 진행중인 음성 또는 타이핑 이후에 알림
+* assertive : 현재 진행중인 알림을 중단하고 즉시 알림
+assertive 값은 사용자의 현재 작업을 방해할 수 있기 때문에 신중하게 적용해야 합니다.
+
+### 2-4. role="alert"
+alert 역할은 사용자에게 동적인 변화를 알려줄 때 사용합니다.
+스크린 리더는 alert 역할이 붙은 요소가 업데이트 되면 바로 읽기 시작합니다.
+role="alert" 로 설정한다는 건 aria-live="assertive" aria-atomic="true" 와 동일합니다.
