@@ -43,3 +43,16 @@ element {
   background-color: var(--my-var, --my-background, pink); /* 유효하지 않음: "--my-background, pink" */
 }
 ```
+### [유효하지 않은 변수를 만날 때]
+만일 브라우저가 유효하지 않은 var() 구문을 만나게 되면, 그 속성의 초기값이나 상속된 값이 사용된다.
+```css
+:root { --text-color: 16px; }
+p { color: blue; }
+p { color: var(--text-color); }
+```
+예상대로 브라우저는 --text-color 의 값으로 var(--text-color) 를 대체했지만 16px 는 [color]에 유효한 값이 아니다. 
+대체한 결과, 그 속성은 의미가 통하지 않는다. 브라우저는 이 상황을 두 단계로 처리한다:
+
+color 속성이 상속되었는지를 확인한다. 
+그런데 <p> 가 color 속성과 연관된 부모 엘리먼트가 없다. 그렇다면 다음 단계로 넘어간다.
+값을 default initial value,(초기 설정 디폴트값) 즉, black 으로 처리한다.
