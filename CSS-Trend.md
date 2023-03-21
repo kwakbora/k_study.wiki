@@ -129,3 +129,28 @@ footer {
 1. "object-position: 50% 50%;" 로 지정하면 비트맵 왼쪽 위에 전체 여백의 50%를 배분하기 때문에 정 가운데 비트맵이 위치합니다. "object-position: center center;" 와 동일합니다.
 1. "object-position: 100% 100%;" 는 왼쪽 위에 모든 여백을 배치하기 때문에 비트맵이 오른쪽 하단 구석으로 이동합니다. "object-position: right bottom;"과 같습니다.
 1. % 값으로 정하는 여백 비율은 100%보다 큰 값을 사용할 수도 있습니다. 100%보다 크면 비트맵이 오른쪽 아래 방향으로 벗어나면서 보이지 않게 됩니다.
+
+# Aspect Ratio
+이미지, box 비율이 4:3, 16:9등 다양한 비율로 디자인이 오는 경우가 많다.
+width: 100px, height:80px 등 단순 지정을 해줘서 하는 경우가 많지만, 모바일의 경우 디바이스에 마다 너비값이 다른 경우가 존재한다. 
+이런 경우 %단위나 padding을 이용하여 이미지 높이를 지정해주는데 aspect-ratio는 이러한 문제를 쉽게 해결해 주는 css 속성이다.
+```css
+/* Keyword values */
+aspect-ratio: auto; /* default */
+
+/* Ratio values */
+aspect-ratio: 1 / 1; /* width and height are equal proportion */
+aspect-ratio: 2 / 1; /* width is twice the height*/
+aspect-ratio: 1 / 2; /* width is half the height */
+aspect-ratio: 16 / 9  /* typical video aspect ratio */
+aspect-ratio: auto 4 / 3; /* width:height, unless it's a replaced element */
+aspect-ratio: 0.5; /* float value */
+
+/* Global values */
+aspect-ratio: inherit;
+aspect-ratio: initial;
+aspect-ratio: unset;
+```
+auto: 고유 비율로 사용합니다. 만약 비율이 없는 경우 동일하기 비율이 가지지 않습니다.
+<ratio>: 상자의 기본 가로 세로 비율은 지정된 width / height 비율입니다 . height 와 앞의 슬래시 문자를 생략하면 높이는 height 으로 1 로 설정 됩니다. 
+기본 종횡비와 관련된 크기 계산은 box-sizing 으로 지정된 상자의 크기로 작동 합니다.
